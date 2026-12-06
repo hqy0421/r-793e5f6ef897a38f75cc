@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graintrace · Glaze study</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/workshop.css">
+  <script src="/app.js" defer></script>
+  <script src="/studio/desk.js" type="module"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div><span class="brand">Graintrace</span><span class="brand-context">Glaze study</span></div>
+    <nav aria-label="Workbench">
+      <a href="#compare">Compare</a><a href="#archive">Archive</a><a href="#tickets">Round tickets</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="compare">
+      <div class="intro">
+        <h1>Find a color you<br>can make again.</h1>
+        <p>Compare archived tiles on a common scale, then reserve space on the next tray for tiles and their references.</p>
+      </div>
+      <form id="compare-form" class="panel">
+        <h2>Target color</h2>
+        <div class="components">
+          <label>L*<input name="light" type="number" value="64" min="0" max="100" step="any" required></label>
+          <label>a*<input name="a" type="number" value="12" min="-150" max="150" step="any" required></label>
+          <label>b*<input name="b" type="number" value="8" min="-150" max="150" step="any" required></label>
+        </div>
+        <div class="fields">
+          <label>Layer order<select name="layer"></select></label>
+          <label>Reference zone<select name="zone"></select></label>
+          <label>ΔE tolerance<input name="tolerance" type="number" min="0" max="50" value="2" step="any" required></label>
+        </div>
+        <button type="submit">Compare history</button>
+      </form>
+    </section>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <div class="studio-tools" aria-label="Study tools">
+      <button id="study-tools" type="button">Saved studies</button>
+      <button id="analysis-tools" type="button">Compare evidence in detail</button>
+      <button id="coverage-tools" type="button">Setting coverage map</button>
+      <button id="sensitivity-tools" type="button">Tolerance review</button>
+      <button id="audit-tools" type="button">Inspect batch references</button>
+      <button id="import-tools" type="button">Import a tray CSV</button>
+      <button id="ticket-tools" type="button">Ticket desk and worksheets</button>
+      <button id="notebook-tools" type="button">Archive notebook</button>
+    </div>
+    <div class="workbench">
+      <section aria-labelledby="candidate-title">
+        <div class="section-title"><h2 id="candidate-title">Candidate intervals</h2><span id="counts"></span></div>
+        <div id="candidates"></div>
+      </section>
+      <section class="panel plan" aria-labelledby="plan-title">
+        <h2 id="plan-title">Next tray</h2>
+        <form id="plan-form">
+          <p id="selected">Choose an interval to start.</p>
+          <label>Total slots, including references<input name="budget" type="number" min="2" max="9" value="6" required></label>
+          <button type="submit" disabled>Preview tray</button>
+        </form>
+        <div id="preview"></div>
+        <form id="issue-form" hidden>
+          <label>Ticket code<input name="code" placeholder="linen-next" required pattern="[a-z0-9][a-z0-9-]{0,31}"></label>
+          <button type="submit">Issue ticket</button>
+        </form>
+      </section>
+    </div>
+    <section class="lower" aria-labelledby="evidence-title">
+      <div class="section-title"><h2 id="evidence-title">Comparison evidence</h2></div>
+      <div class="table-wrap" id="comparisons"></div>
+    </section>
+    <section class="lower" id="archive" aria-labelledby="archive-title">
+      <div class="section-title"><h2 id="archive-title">Archive</h2><span id="archive-count"></span></div>
+      <div class="capture">
+        <form id="batch-form" class="panel">
+          <h3>Start a batch</h3>
+          <label>Batch code<input name="code" placeholder="linen-04" required pattern="[a-z0-9][a-z0-9-]{0,31}"></label>
+          <label>Label<input name="label" maxlength="80" required></label>
+          <button type="submit">Add batch</button>
+        </form>
+        <form id="reading-form" class="panel">
+          <h3>Record a reading</h3>
+          <div class="fields">
+            <label>Batch<select name="batch" required></select></label>
+            <label>Slot<select name="slot"></select></label>
+            <label>Kind<select name="kind"><option value="tile">Tile</option><option value="control">Reference</option></select></label>
+          </div>
+          <fieldset id="settings" class="fields">
+            <label>Step A<input name="step" type="number" min="0" max="12" value="4" required></label>
+            <label>Band B<input name="band" type="number" min="0" max="6" value="2" required></label>
+            <label>Layer order<select name="layer"></select></label>
+          </fieldset>
+          <div class="components">
+            <label>L*<input name="light" type="number" min="0" max="100" step="any" required></label>
+            <label>a*<input name="a" type="number" min="-150" max="150" step="any" required></label>
+            <label>b*<input name="b" type="number" min="-150" max="150" step="any" required></label>
+          </div>
+          <button type="submit">Save reading</button>
+        </form>
+      </div>
+      <label class="batch-filter">Inspect batch<select id="batch-filter"></select></label>
+      <div id="history" class="table-wrap"></div>
+    </section>
+    <section class="lower" id="tickets" aria-labelledby="tickets-title">
+      <div class="section-title"><h2 id="tickets-title">Round tickets</h2></div>
+      <div id="ticket-list"></div>
+    </section>
+  </main>
+  <dialog id="studio-dialog" class="studio-dialog"></dialog>
+</body>
+</html>

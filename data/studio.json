@@ -1,0 +1,308 @@
+[
+  {
+    "code": "linen-01",
+    "label": "Linen study · early tray",
+    "readings": [
+      {
+        "slot": "A1",
+        "kind": "control",
+        "color": [
+          62,
+          2,
+          -1
+        ]
+      },
+      {
+        "slot": "A2",
+        "kind": "tile",
+        "step": 3,
+        "band": 2,
+        "layer": "veil>field",
+        "color": [
+          65,
+          14,
+          8
+        ]
+      },
+      {
+        "slot": "A3",
+        "kind": "tile",
+        "step": 4,
+        "band": 2,
+        "layer": "veil>field",
+        "color": [
+          66,
+          14,
+          7
+        ]
+      },
+      {
+        "slot": "B1",
+        "kind": "control",
+        "color": [
+          58,
+          -1,
+          3
+        ]
+      },
+      {
+        "slot": "B2",
+        "kind": "tile",
+        "step": 5,
+        "band": 2,
+        "layer": "veil>field",
+        "color": [
+          62,
+          11,
+          11
+        ]
+      },
+      {
+        "slot": "B3",
+        "kind": "tile",
+        "step": 4,
+        "band": 2,
+        "layer": "field>veil",
+        "color": [
+          60,
+          7,
+          8
+        ]
+      },
+      {
+        "slot": "C1",
+        "kind": "control",
+        "color": [
+          61,
+          0,
+          1
+        ]
+      },
+      {
+        "slot": "C2",
+        "kind": "tile",
+        "step": 8,
+        "band": 2,
+        "layer": "veil>field",
+        "color": [
+          66,
+          12,
+          10
+        ]
+      },
+      {
+        "slot": "C3",
+        "kind": "tile",
+        "step": 5,
+        "band": 3,
+        "layer": "veil>field",
+        "color": [
+          66,
+          11,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "code": "linen-02",
+    "label": "Linen study · repeat",
+    "readings": [
+      {
+        "slot": "A1",
+        "kind": "control",
+        "color": [
+          61,
+          1,
+          0
+        ]
+      },
+      {
+        "slot": "A2",
+        "kind": "tile",
+        "step": 3,
+        "band": 2,
+        "layer": "veil>field",
+        "color": [
+          65,
+          13,
+          8
+        ]
+      },
+      {
+        "slot": "A3",
+        "kind": "tile",
+        "step": 4,
+        "band": 2,
+        "layer": "veil>field",
+        "color": [
+          73,
+          13,
+          8
+        ]
+      },
+      {
+        "slot": "B1",
+        "kind": "control",
+        "color": [
+          59,
+          0,
+          2
+        ]
+      },
+      {
+        "slot": "B2",
+        "kind": "tile",
+        "step": 6,
+        "band": 2,
+        "layer": "veil>field",
+        "color": [
+          65,
+          13,
+          10
+        ]
+      },
+      {
+        "slot": "B3",
+        "kind": "tile",
+        "step": 7,
+        "band": 2,
+        "layer": "veil>field",
+        "color": [
+          64,
+          12,
+          10
+        ]
+      },
+      {
+        "slot": "C2",
+        "kind": "tile",
+        "step": 5,
+        "band": 2,
+        "layer": "veil>field",
+        "color": [
+          64,
+          12,
+          8
+        ]
+      },
+      {
+        "slot": "C3",
+        "kind": "tile",
+        "step": 4,
+        "band": 2,
+        "layer": "field",
+        "color": [
+          62,
+          8,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "code": "clay-03",
+    "label": "Layer order study",
+    "readings": [
+      {
+        "slot": "A1",
+        "kind": "control",
+        "color": [
+          60,
+          0,
+          0
+        ]
+      },
+      {
+        "slot": "A2",
+        "kind": "tile",
+        "step": 4,
+        "band": 3,
+        "layer": "veil>field",
+        "color": [
+          64,
+          12,
+          8
+        ]
+      },
+      {
+        "slot": "A3",
+        "kind": "tile",
+        "step": 5,
+        "band": 3,
+        "layer": "veil>field",
+        "color": [
+          64,
+          12,
+          8
+        ]
+      },
+      {
+        "slot": "B1",
+        "kind": "control",
+        "color": [
+          62,
+          1,
+          2
+        ]
+      },
+      {
+        "slot": "B2",
+        "kind": "tile",
+        "step": 4,
+        "band": 2,
+        "layer": "field>veil",
+        "color": [
+          66,
+          13,
+          10
+        ]
+      },
+      {
+        "slot": "B3",
+        "kind": "tile",
+        "step": 5,
+        "band": 2,
+        "layer": "field>veil",
+        "color": [
+          66,
+          13,
+          10
+        ]
+      },
+      {
+        "slot": "C1",
+        "kind": "control",
+        "color": [
+          60,
+          0,
+          0
+        ]
+      },
+      {
+        "slot": "C2",
+        "kind": "tile",
+        "step": 3,
+        "band": 1,
+        "layer": "veil",
+        "color": [
+          58,
+          7,
+          4
+        ]
+      },
+      {
+        "slot": "C3",
+        "kind": "tile",
+        "step": 4,
+        "band": 2,
+        "layer": "field",
+        "color": [
+          62,
+          8,
+          6
+        ]
+      }
+    ]
+  }
+]
