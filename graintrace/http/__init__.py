@@ -11,8 +11,10 @@ from urllib.parse import urlsplit
 from graintrace.archive import Conflict, LAYERS, SLOTS, ZONES, Store, object_body
 from graintrace.color import REFERENCE
 from graintrace.inference import evaluate
+from graintrace.inference.paired import evaluate_pair
 from graintrace.http.studio import StudioRoutes
 from graintrace.rounds import preview, receive
+from graintrace.rounds.paired_rounds import paired_preview
 
 ROOT = Path(__file__).resolve().parents[2]
 STATIC = {
@@ -21,7 +23,8 @@ STATIC = {
     "/style.css": ("style.css", "text/css; charset=utf-8"),
     "/workshop.css": ("workshop.css", "text/css; charset=utf-8"),
     **{f"/studio/{name}.js": (f"studio/{name}.js", "text/javascript; charset=utf-8")
-       for name in ("desk", "widgets", "archive", "dossiers", "analysis", "tickets", "notebook", "coverage", "sensitivity")},
+       for name in ("desk", "widgets", "archive", "dossiers", "analysis", "tickets", "notebook",
+                    "coverage", "sensitivity", "paired")},
 }
 BATCH_READINGS = re.compile(r"/api/batches/([a-z0-9-]+)/readings")
 TICKET_RESULTS = re.compile(r"/api/tickets/([a-z0-9-]+)/results")
@@ -51,10 +54,21 @@ class Workbench:
         if path == "/api/compare":
             with self.store.transaction() as db:
                 return HTTPStatus.OK, evaluate(self.store.history(db), body)
+        if path == "/api/paired-compare":
+            with self.store.transaction() as db:
+                return HTTPStatus.OK, evaluate_pair(self.store.history(db), body)
         if path == "/api/preview":
             with self.store.transaction() as db:
                 evaluated = evaluate(self.store.history(db), body.get("query"))
                 return HTTPStatus.OK, preview(evaluated, body.get("candidate"), body.get("budget"))
+        if path == "/api/paired-preview":
+            with self.store.transaction() as db:
+                evaluated = evaluate_pair(self.store.history(db), body.get("query"))
+                return HTTPStatus.OK, paired_preview(
+                    evaluated,
+                    {"candidate": body.get("candidate"), "exclusive": body.get("exclusive"),
+                     "budget": body.get("budget")},
+                )
 
         with self.store.transaction(write=True) as db:
             if path == "/api/batches":
@@ -67,8 +81,16 @@ class Workbench:
                     raise Conflict("Use a separate batch for observations outside an issued ticket.")
                 return HTTPStatus.CREATED, self.store.add_observation(db, batch, body)
             if path == "/api/tickets":
-                evaluated = evaluate(self.store.history(db), body.get("query"))
-                plan = preview(evaluated, body.get("candidate"), body.get("budget"))
+                if body.get("mode") == "paired":
+                    evaluated = evaluate_pair(self.store.history(db), body.get("query"))
+                    plan = paired_preview(
+                        evaluated,
+                        {"candidate": body.get("candidate"), "exclusive": body.get("exclusive"),
+                         "budget": body.get("budget")},
+                    )
+                else:
+                    evaluated = evaluate(self.store.history(db), body.get("query"))
+                    plan = preview(evaluated, body.get("candidate"), body.get("budget"))
                 if plan["fingerprint"] != body.get("fingerprint"):
                     raise Conflict("The preview changed. Make a new preview before issuing it.")
                 return HTTPStatus.CREATED, self.store.issue(db, body.get("code"), plan)

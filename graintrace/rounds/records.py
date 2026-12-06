@@ -36,6 +36,9 @@ def inspect_ticket(store, db, code):
 def lineup_index(tickets):
     rows = []
     for card in tickets:
+        if card.get("mode") == "paired":
+            # Paired tickets are listed by the dedicated two-target index.
+            continue
         references = [entry["slot"] for entry in card["entries"] if entry["kind"] == "control"]
         readings = [entry for entry in card["entries"] if entry["kind"] == "tile"]
         rows.append({
@@ -51,6 +54,8 @@ def elapsed_overview(tickets, batches):
     names = {batch["code"]: batch["label"] for batch in batches}
     cards = []
     for one in tickets:
+        if one.get("mode") == "paired":
+            continue
         count = {zone: {"reference": 0, "tiles": 0} for zone in ("A", "B", "C")}
         for slot in one["entries"]:
             region = count[slot["slot"][0]]

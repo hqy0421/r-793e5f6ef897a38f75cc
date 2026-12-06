@@ -1,5 +1,7 @@
 "use strict";
 
+import { initPaired } from "./studio/paired.js";
+
 const get = selector => document.querySelector(selector);
 const compareForm = get("#compare-form");
 const planForm = get("#plan-form");
@@ -274,4 +276,6 @@ get("#ticket-list").addEventListener("submit", event => {
 action(async () => {
   await loadArchive();
   await compare();
+  const workbench = state.archive;
+  await initPaired(workbench);
 });

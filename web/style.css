@@ -59,11 +59,21 @@ th { white-space: nowrap; color: var(--muted); }
 .batch-filter { margin-top: 16px; max-width: 310px; }
 .ticket { border-bottom: 1px solid var(--line); padding: 8px 0; }
 .ticket summary { cursor: pointer; padding: 8px 0; }
+.paired-workbench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.paired-target { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 12px; background: #fbf8f0; }
+.paired-target legend { padding: 0 6px; font-weight: 600; color: var(--muted); }
+#paired-candidates h4 { margin: 14px 0 6px; font-size: .95rem; color: var(--muted); }
+.paired-tray li.shared { outline: 2px solid var(--pine); }
+.paired-tray li.first { border-left: 4px solid #3f6f8f; }
+.paired-tray li.second { border-left: 4px solid #9c572d; }
+.paired-slot-list { margin: 8px 0; padding-left: 18px; font-size: .9rem; }
+#paired-exclusive label { margin-bottom: 10px; }
+#paired-ticket-list .tray { margin-top: 8px; }
 .return-slot { margin: 0; padding: 9px; border-radius: 6px; border: 1px solid var(--line); }
 .return-slot legend { padding: 0 4px; font-size: .88rem; }
 .return-form button { margin-top: 12px; }
 @media (max-width: 780px) {
-  .hero, .workbench, .capture { grid-template-columns: 1fr; }
+  .hero, .workbench, .capture, .paired-workbench { grid-template-columns: 1fr; }
   .hero { padding-top: 30px; }
   .masthead { align-items: flex-start; flex-direction: column; }
   .returns { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }

@@ -6,7 +6,7 @@
   <title>Graintrace · Glaze study</title>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/workshop.css">
-  <script src="/app.js" defer></script>
+  <script src="/app.js" type="module" defer></script>
   <script src="/studio/desk.js" type="module"></script>
 </head>
 <body>
@@ -71,6 +71,61 @@
       <div class="section-title"><h2 id="evidence-title">Comparison evidence</h2></div>
       <div class="table-wrap" id="comparisons"></div>
     </section>
+    <section class="lower" id="paired" aria-labelledby="paired-title">
+      <div class="section-title"><h2 id="paired-title">Two-target comparison</h2>
+        <span>One corrected reading must pass each target's own tolerance to be shared.</span></div>
+      <div class="paired-workbench">
+        <form id="paired-form" class="panel">
+          <h3>Target colors</h3>
+          <fieldset class="paired-target" data-index="0">
+            <legend>Target 1</legend>
+            <div class="components">
+              <label>L*<input name="p1-light" type="number" value="64" min="0" max="100" step="any" required></label>
+              <label>a*<input name="p1-a" type="number" value="12" min="-150" max="150" step="any" required></label>
+              <label>b*<input name="p1-b" type="number" value="8" min="-150" max="150" step="any" required></label>
+            </div>
+            <div class="fields">
+              <label>Name<input name="p1-name" value="Linen warm" maxlength="24" required></label>
+              <label>ΔE tolerance<input name="p1-tolerance" type="number" min="0" max="50" value="2" step="any" required></label>
+            </div>
+          </fieldset>
+          <fieldset class="paired-target" data-index="1">
+            <legend>Target 2</legend>
+            <div class="components">
+              <label>L*<input name="p2-light" type="number" value="65" min="0" max="100" step="any" required></label>
+              <label>a*<input name="p2-a" type="number" value="12" min="-150" max="150" step="any" required></label>
+              <label>b*<input name="p2-b" type="number" value="8" min="-150" max="150" step="any" required></label>
+            </div>
+            <div class="fields">
+              <label>Name<input name="p2-name" value="Linen bright" maxlength="24" required></label>
+              <label>ΔE tolerance<input name="p2-tolerance" type="number" min="0" max="50" value="1.5" step="any" required></label>
+            </div>
+          </fieldset>
+          <div class="fields">
+            <label>Layer order<select name="paired-layer"></select></label>
+            <label>Reference zone<select name="paired-zone"></select></label>
+          </div>
+          <button type="submit">Compare both targets</button>
+        </form>
+        <section class="panel plan" aria-labelledby="paired-result-title">
+          <h3 id="paired-result-title">Shared and exclusive intervals</h3>
+          <p id="paired-counts" class="muted">Run a two-target comparison to find shared settings.</p>
+          <div id="paired-candidates"></div>
+          <form id="paired-plan-form">
+            <p id="paired-selected">Choose a shared interval to reserve a tray.</p>
+            <div id="paired-exclusive"></div>
+            <label>Total slots, including references<input name="paired-budget" type="number" min="2" max="9" value="9" required></label>
+            <button type="submit" disabled>Preview shared tray</button>
+          </form>
+          <div id="paired-preview"></div>
+          <form id="paired-issue-form" hidden>
+            <label>Ticket code<input name="code" placeholder="linen-pair" required pattern="[a-z0-9][a-z0-9-]{0,31}"></label>
+            <button type="submit">Issue two-target ticket</button>
+          </form>
+        </section>
+      </div>
+      <div class="table-wrap" id="paired-evidence"></div>
+    </section>
     <section class="lower" id="archive" aria-labelledby="archive-title">
       <div class="section-title"><h2 id="archive-title">Archive</h2><span id="archive-count"></span></div>
       <div class="capture">
@@ -106,6 +161,11 @@
     <section class="lower" id="tickets" aria-labelledby="tickets-title">
       <div class="section-title"><h2 id="tickets-title">Round tickets</h2></div>
       <div id="ticket-list"></div>
+    </section>
+    <section class="lower" id="paired-tickets" aria-labelledby="paired-tickets-title">
+      <div class="section-title"><h2 id="paired-tickets-title">Two-target round tickets</h2>
+        <span>Each ticket lists the slots used to check either target.</span></div>
+      <div id="paired-ticket-list"></div>
     </section>
   </main>
   <dialog id="studio-dialog" class="studio-dialog"></dialog>

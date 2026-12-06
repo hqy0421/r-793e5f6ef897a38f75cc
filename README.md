@@ -20,6 +20,12 @@ A tray has nine positions. Each row (A, B or C) is one reference zone. A referen
 
 The selected layer is matched in order. Within each fixed B band, adjacent observed A steps at or under the corrected tolerance form a candidate interval. A step qualifies when at least one archived tile qualifies. A tile outside tolerance remains in the evidence table. The tray proposes settings previously observed in that interval and chooses the closest corrected reading to represent each step.
 
+### Two nearby target colors
+
+When two target colors are close, one physical tile can serve both. The **Two-target comparison** evaluates the same corrected reading against each target under its own tolerance. A reading is marked **shared** only when it passes both tolerances; passing just one keeps it exclusive to that target, and a reading missing its local reference never qualifies for either side.
+
+The shared tray leads with one shared interval: each shared tile is a single physical tile hung on both targets (`targets: [0, 1]`). If the tray still has room after the shared run and its references, one exclusive tile per target is added in turn. Issuing and returning reuse the normal ticket flow. The printable worksheet and CSV list, per target, exactly which slots check that color; on return every shared slot is assessed against both targets and each exclusive slot only against its own. Single-target tickets and two-target tickets keep separate indexes.
+
 The tray preview includes one reference in each used zone and places tiles across those zones. A preview becomes an issued ticket only if the current evidence yields the same preview. Its slot map persists. Returning measurements requires the complete set of issued slots and creates a batch in one transaction, with settings taken from the issued ticket.
 
 ## Workshop tools
